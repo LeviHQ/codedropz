@@ -22,9 +22,10 @@ export type Database = {
           content: string
           created_at: string
           expires_at: string
-          files: Json
+          files: NonNullable<Json>
           sender_token: string | null
         }
+        ComputedFields: never
         Insert: {
           access_count?: number
           access_limit: number
@@ -32,7 +33,7 @@ export type Database = {
           content?: string
           created_at?: string
           expires_at: string
-          files?: Json
+          files?: NonNullable<Json>
           sender_token?: string | null
         }
         Update: {
@@ -42,7 +43,7 @@ export type Database = {
           content?: string
           created_at?: string
           expires_at?: string
-          files?: Json
+          files?: NonNullable<Json>
           sender_token?: string | null
         }
         Relationships: []
@@ -52,7 +53,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_expired_shares: { Args: never; Returns: undefined }
+      cleanup_expired_shares: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       delete_share: {
         Args: { _code: string; _token: string }
         Returns: boolean
